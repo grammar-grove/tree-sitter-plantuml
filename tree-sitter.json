@@ -1,0 +1,20 @@
+{
+  "grammars": [
+    {
+      "name": "plantuml",
+      "camelcase": "PlantUML",
+      "scope": "source.plantuml",
+      "path": ".",
+      "file-types": ["puml", "plantuml", "iuml"],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
+      "injection-regex": "plantuml"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.1",
+    "license": "MIT",
+    "description": "PlantUML grammar for tree-sitter",
+    "links": { "repository": "https://github.com/grammar-grove/tree-sitter-plantuml" }
+  }
+}

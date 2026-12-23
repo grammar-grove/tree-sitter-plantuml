@@ -1,6 +1,6 @@
-const baseuml = require("./grammer/baseuml");
-const jsonuml = require("./grammer/jsonuml");
-const yamluml = require("./grammer/yamluml");
+const baseuml = require("./grammar/baseuml");
+const jsonuml = require("./grammar/jsonuml");
+const yamluml = require("./grammar/yamluml");
 module.exports = grammar({
   name: "plantuml",
   conflicts: ($) => [
@@ -17,41 +17,17 @@ module.exports = grammar({
   ],
 
   rules: {
-    plantuml: ($) =>
-      choice(
-        $.baseuml,
-        $.gannttuml,
-        $.saltuml,
-        $.mindmapuml,
-        $.yamluml,
-        $.jsonuml
-      ),
+    plantuml: ($) => choice($.baseuml, $.gannttuml, $.saltuml, $.mindmapuml, $.yamluml, $.jsonuml),
     ...yamluml,
     ...baseuml,
     ...jsonuml,
     command: ($) => seq(repeat1($._command_unit), "\n"),
     _command_unit: ($) =>
-      choice(
-        $.message,
-        $.block,
-        $.string,
-        $.method,
-        $.uniqkey,
-        $.color,
-        $.identifier,
-        $.uniquevar,
-        $.comment
-      ),
+      choice($.message, $.block, $.string, $.method, $.uniqkey, $.color, $.identifier, $.uniquevar, $.comment),
     method: ($) => seq($.identifier, "()"),
     message: ($) => seq("$", $.identifier, "(", optional($.string), ")"),
     block: ($) => choice($.block_1, $._block_2, $._block_3, $.block_style),
-    block_1: ($) =>
-      seq(
-        optional(choice($.uniquevar, $.identifier)),
-        "{",
-        repeat($.command),
-        "}"
-      ),
+    block_1: ($) => seq(optional(choice($.uniquevar, $.identifier)), "{", repeat($.command), "}"),
     _block_2: ($) => seq("[", repeat($._command_unit), "]"),
     _block_3: ($) => seq("(", repeat($._command_unit), ")"),
     block_style: ($) =>
@@ -59,46 +35,13 @@ module.exports = grammar({
         "<",
         field("head", seq($.identifier, optional(seq(":", $.identifier)), ">")),
         choice(repeat($.command), repeat($._command_unit)),
-        field("end", seq("</", $.identifier, ">"))
+        field("end", seq("</", $.identifier, ">")),
       ),
-    uniqkey: ($) =>
-      choice(
-        ".",
-        ">",
-        "<",
-        "_",
-        ":",
-        "*",
-        "+",
-        "-",
-        "#",
-        "!",
-        "/",
-        ",",
-        "|",
-        "=",
-        ";"
-      ),
-    string: ($) =>
-      seq(
-        '"',
-        optional(
-          repeat(choice(token.immediate(prec(1, /[^"\\]+/)), $.escape_sequence))
-        ),
-        '"'
-      ),
+    uniqkey: ($) => choice(".", ">", "<", "_", ":", "*", "+", "-", "#", "!", "/", ",", "|", "=", ";"),
+    string: ($) => seq('"', optional(repeat(choice(token.immediate(prec(1, /[^"\\]+/)), $.escape_sequence))), '"'),
     escape_sequence: ($) =>
       token.immediate(
-        seq(
-          "\\",
-          choice(
-            /[^xu0-7]/,
-            /[0-7]{1,3}/,
-            /x[0-9a-fA-F]{2}/,
-            /u[0-9a-fA-F]{4}/,
-            /u{[0-9a-fA-F]+}/
-          )
-        )
+        seq("\\", choice(/[^xu0-7]/, /[0-7]{1,3}/, /x[0-9a-fA-F]{2}/, /u[0-9a-fA-F]{4}/, /u\{[0-9a-fA-F]+\}/)),
       ),
     color: ($) => seq($.colorleader, $.identifier),
     colorleader: ($) => "#",
