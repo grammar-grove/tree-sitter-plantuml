@@ -10,6 +10,18 @@
         {
           "type": "command",
           "named": true
+        },
+        {
+          "type": "diagram_name",
+          "named": true
+        },
+        {
+          "type": "preprocessor",
+          "named": true
+        },
+        {
+          "type": "uniqkey",
+          "named": true
         }
       ]
     }
@@ -19,51 +31,15 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
-      "required": false,
+      "multiple": false,
+      "required": true,
       "types": [
-        {
-          "type": "block",
-          "named": true
-        },
         {
           "type": "block_1",
           "named": true
         },
         {
           "type": "block_style",
-          "named": true
-        },
-        {
-          "type": "color",
-          "named": true
-        },
-        {
-          "type": "comment",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "message",
-          "named": true
-        },
-        {
-          "type": "method",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "uniqkey",
-          "named": true
-        },
-        {
-          "type": "uniquevar",
           "named": true
         }
       ]
@@ -82,11 +58,7 @@
           "named": true
         },
         {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "uniquevar",
+          "type": "preprocessor",
           "named": true
         }
       ]
@@ -97,37 +69,21 @@
     "named": true,
     "fields": {
       "end": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "</",
-            "named": false
-          },
-          {
-            "type": ">",
-            "named": false
-          },
-          {
-            "type": "identifier",
+            "type": "tag",
             "named": true
           }
         ]
       },
       "head": {
-        "multiple": true,
+        "multiple": false,
         "required": true,
         "types": [
           {
-            "type": ":",
-            "named": false
-          },
-          {
-            "type": ">",
-            "named": false
-          },
-          {
-            "type": "identifier",
+            "type": "tag",
             "named": true
           }
         ]
@@ -138,43 +94,11 @@
       "required": false,
       "types": [
         {
-          "type": "block",
-          "named": true
-        },
-        {
-          "type": "color",
-          "named": true
-        },
-        {
           "type": "command",
           "named": true
         },
         {
-          "type": "comment",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "message",
-          "named": true
-        },
-        {
-          "type": "method",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "uniqkey",
-          "named": true
-        },
-        {
-          "type": "uniquevar",
+          "type": "preprocessor",
           "named": true
         }
       ]
@@ -262,11 +186,6 @@
     "fields": {}
   },
   {
-    "type": "comment",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "gannttuml",
     "named": true,
     "fields": {},
@@ -276,6 +195,18 @@
       "types": [
         {
           "type": "command",
+          "named": true
+        },
+        {
+          "type": "diagram_name",
+          "named": true
+        },
+        {
+          "type": "preprocessor",
+          "named": true
+        },
+        {
+          "type": "uniqkey",
           "named": true
         }
       ]
@@ -295,6 +226,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "diagram_name",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -342,6 +283,45 @@
         {
           "type": "command",
           "named": true
+        },
+        {
+          "type": "diagram_name",
+          "named": true
+        },
+        {
+          "type": "preprocessor",
+          "named": true
+        },
+        {
+          "type": "uniqkey",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "otheruml",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "diagram_name",
+          "named": true
+        },
+        {
+          "type": "end",
+          "named": true
+        },
+        {
+          "type": "raw_line",
+          "named": true
+        },
+        {
+          "type": "start",
+          "named": true
         }
       ]
     }
@@ -352,11 +332,15 @@
     "root": true,
     "fields": {},
     "children": {
-      "multiple": false,
-      "required": true,
+      "multiple": true,
+      "required": false,
       "types": [
         {
           "type": "baseuml",
+          "named": true
+        },
+        {
+          "type": "command",
           "named": true
         },
         {
@@ -372,7 +356,23 @@
           "named": true
         },
         {
+          "type": "otheruml",
+          "named": true
+        },
+        {
+          "type": "preprocessor",
+          "named": true
+        },
+        {
           "type": "saltuml",
+          "named": true
+        },
+        {
+          "type": "uniqkey",
+          "named": true
+        },
+        {
+          "type": "wbsuml",
           "named": true
         },
         {
@@ -381,6 +381,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "raw_line",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "saltuml",
@@ -392,6 +397,18 @@
       "types": [
         {
           "type": "command",
+          "named": true
+        },
+        {
+          "type": "diagram_name",
+          "named": true
+        },
+        {
+          "type": "preprocessor",
+          "named": true
+        },
+        {
+          "type": "uniqkey",
           "named": true
         }
       ]
@@ -433,6 +450,33 @@
     }
   },
   {
+    "type": "wbsuml",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "command",
+          "named": true
+        },
+        {
+          "type": "diagram_name",
+          "named": true
+        },
+        {
+          "type": "preprocessor",
+          "named": true
+        },
+        {
+          "type": "uniqkey",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "yamluml",
     "named": true,
     "fields": {
@@ -446,6 +490,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "diagram_name",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -466,10 +520,6 @@
   },
   {
     "type": "$",
-    "named": false
-  },
-  {
-    "type": "'/",
     "named": false
   },
   {
@@ -509,10 +559,6 @@
     "named": false
   },
   {
-    "type": "/'",
-    "named": false
-  },
-  {
     "type": ":",
     "named": false
   },
@@ -522,10 +568,6 @@
   },
   {
     "type": "<",
-    "named": false
-  },
-  {
-    "type": "</",
     "named": false
   },
   {
@@ -557,6 +599,10 @@
     "named": false
   },
   {
+    "type": "@endwbs",
+    "named": false
+  },
+  {
     "type": "@endyaml",
     "named": false
   },
@@ -581,6 +627,10 @@
     "named": false
   },
   {
+    "type": "@startwbs",
+    "named": false
+  },
+  {
     "type": "@startyaml",
     "named": false
   },
@@ -597,11 +647,35 @@
     "named": false
   },
   {
+    "type": "comment",
+    "named": true
+  },
+  {
+    "type": "diagram_name",
+    "named": true
+  },
+  {
+    "type": "end",
+    "named": true
+  },
+  {
     "type": "escape_sequence",
     "named": true
   },
   {
     "type": "identifier",
+    "named": true
+  },
+  {
+    "type": "preprocessor",
+    "named": true
+  },
+  {
+    "type": "start",
+    "named": true
+  },
+  {
+    "type": "tag",
     "named": true
   },
   {

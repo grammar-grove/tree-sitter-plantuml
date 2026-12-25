@@ -1,0 +1,126 @@
+================================================================================
+Text outside a diagram and a file without one
+================================================================================
+---
+title: x
+---
+!define X(a) rectangle a {
+actor Bob
+
+--------------------------------------------------------------------------------
+
+(plantuml
+  (command
+    (uniqkey)
+    (uniqkey)
+    (uniqkey))
+  (command
+    (identifier)
+    (uniqkey)
+    (identifier))
+  (command
+    (uniqkey)
+    (uniqkey)
+    (uniqkey))
+  (preprocessor)
+  (command
+    (identifier)
+    (identifier)))
+
+================================================================================
+Free punctuation in arrows and labels
+================================================================================
+@startuml name
+Bob [#red]-> Alice : a < b (see "x" & y?) don't
+:activity (x;
+}
+@enduml
+
+--------------------------------------------------------------------------------
+
+(plantuml
+  (baseuml
+    (diagram_name)
+    (command
+      (identifier)
+      (uniqkey)
+      (color
+        (colorleader)
+        (identifier))
+      (uniqkey)
+      (uniqkey)
+      (uniqkey)
+      (identifier)
+      (uniqkey)
+      (identifier)
+      (uniqkey)
+      (identifier)
+      (uniqkey)
+      (identifier)
+      (string)
+      (uniqkey)
+      (identifier)
+      (uniqkey)
+      (uniqkey)
+      (identifier))
+    (command
+      (uniqkey)
+      (identifier)
+      (uniqkey)
+      (identifier)
+      (uniqkey))
+    (uniqkey)))
+
+================================================================================
+Comments only start a line
+================================================================================
+@startuml
+  ' comment
+System_Boundary(c1, 'Sample') {
+  A -> B
+}
+@enduml
+
+--------------------------------------------------------------------------------
+
+(plantuml
+  (baseuml
+    (command
+      (comment))
+    (command
+      (identifier)
+      (uniqkey)
+      (identifier)
+      (uniqkey)
+      (uniqkey)
+      (identifier)
+      (uniqkey)
+      (block
+        (block_1
+          (command
+            (identifier)
+            (uniqkey)
+            (uniqkey)
+            (identifier)))))))
+
+================================================================================
+Other diagram languages keep their lines
+================================================================================
+@startditaa
++--{d}--+
+@endditaa
+@startwbs
+* root
+@endwbs
+
+--------------------------------------------------------------------------------
+
+(plantuml
+  (otheruml
+    (start)
+    (raw_line)
+    (end))
+  (wbsuml
+    (command
+      (uniqkey)
+      (identifier))))

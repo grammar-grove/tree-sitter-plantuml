@@ -18,29 +18,31 @@ nwdiag {
 (plantuml
   (baseuml
     (command
+      (identifier)
       (block
         (block_1
-          (identifier)
           (command
+            (identifier)
             (identifier)
             (block
               (block_1
-                (identifier)
                 (command
                   (identifier)
                   (uniqkey)
                   (string))
                 (command
                   (identifier)
-                  (block
-                    (identifier)
-                    (uniqkey)
-                    (string))
+                  (uniqkey)
+                  (identifier)
+                  (uniqkey)
+                  (string)
+                  (uniqkey)
                   (uniqkey))
                 (command
                   (identifier)
-                  (block
-                    (identifier)
-                    (uniqkey)
-                    (string))
+                  (uniqkey)
+                  (identifier)
+                  (uniqkey)
+                  (string)
+                  (uniqkey)
                   (uniqkey))))))))))

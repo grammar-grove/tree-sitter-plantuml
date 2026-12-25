@@ -1,6 +1,6 @@
 ======
 base
-=======
+======
 
 @startuml
 actor Foo1
@@ -14,6 +14,7 @@ Foo1 -> Foo4 : To entity
 Foo1 -> Foo5 : To database
 @enduml
 ---
+
 (plantuml
   (baseuml
     (command
@@ -66,7 +67,7 @@ Foo1 -> Foo5 : To database
 
 ========
 comment
-=======
+========
 
 @startuml
 actor Bob #red
@@ -83,57 +84,58 @@ Bob ->L : Log transaction
 @enduml
 
 ---
+
 (plantuml
-   (baseuml
-     (command
-       (identifier)
-       (identifier)
-       (color
-         (colorleader)
-         (identifier)))
-     (command
-       (comment))
-     (command
-       (comment))
-     (command
-       (identifier)
-       (identifier))
-     (command
-       (identifier)
-       (string
-         (escape_sequence))
-       (identifier)
-       (identifier)
-       (color
-         (colorleader)
-         (identifier))
-       (identifier))
-     (command
-       (comment))
-     (command
-       (identifier)
-       (uniqkey)
-       (uniqkey)
-       (identifier)
-       (uniqkey)
-       (identifier)
-       (identifier))
-     (command
-       (identifier)
-       (uniqkey)
-       (uniqkey)
-       (identifier)
-       (uniqkey)
-       (identifier)
-       (identifier))
-     (command
-       (identifier)
-       (uniqkey)
-       (uniqkey)
-       (identifier)
-       (uniqkey)
-       (identifier)
-       (identifier))))
+  (baseuml
+    (command
+      (identifier)
+      (identifier)
+      (color
+        (colorleader)
+        (identifier)))
+    (command
+      (comment))
+    (command
+      (comment))
+    (command
+      (identifier)
+      (identifier))
+    (command
+      (identifier)
+      (string
+        (escape_sequence))
+      (identifier)
+      (identifier)
+      (color
+        (colorleader)
+        (identifier))
+      (identifier))
+    (command
+      (comment))
+    (command
+      (identifier)
+      (uniqkey)
+      (uniqkey)
+      (identifier)
+      (uniqkey)
+      (identifier)
+      (identifier))
+    (command
+      (identifier)
+      (uniqkey)
+      (uniqkey)
+      (identifier)
+      (uniqkey)
+      (identifier)
+      (identifier))
+    (command
+      (identifier)
+      (uniqkey)
+      (uniqkey)
+      (identifier)
+      (uniqkey)
+      (identifier)
+      (identifier))))
 
 ====
 html
@@ -224,7 +226,7 @@ Bob <- Alice : Yet another authentication Response
 
 =====
 message and theme
-====
+=====
 
 @startuml
 !theme spacelab
@@ -240,18 +242,8 @@ Bob ->> Alice : $warning("warning")
 
 (plantuml
   (baseuml
-    (command
-      (uniqkey)
-      (identifier)
-      (identifier))
-    (command
-      (uniqkey)
-      (identifier)
-      (identifier)
-      (identifier)
-      (identifier)
-      (uniqkey)
-      (identifier))
+    (preprocessor)
+    (preprocessor)
     (command
       (identifier)
       (uniqkey)

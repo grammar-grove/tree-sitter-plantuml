@@ -3,10 +3,18 @@
  "@startjson"
  "@startyaml"
  "@startmindmap"
+ "@startsalt"
+ "@startgantt"
+ "@startwbs"
  "@enduml"
  "@endjson"
  "@endyaml"
  "@endmindmap"
+ "@endsalt"
+ "@endgantt"
+ "@endwbs"
+ (start)
+ (end)
  "$"
 ] @keyword
 
@@ -34,10 +42,11 @@
 	)
 )
 
-(block_style
-  head: (identifier) @type.definition
-  end: (identifier) @type.definition
-)
+(tag) @tag
+
+(preprocessor) @keyword.directive
+
+(diagram_name) @label
 
 [
   "("
@@ -50,8 +59,9 @@
   ">"
 ] @punctuation.bracket
 
-(block_1
-	(identifier) @type.definition
-)
+(command
+  (identifier) @type.definition
+  .
+  (block (block_1)))
 
 (comment) @comment

@@ -16,6 +16,15 @@ This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg
 pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
 `metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
+## Limitations
+
+- Statements are not classified: a diagram is a list of `command` lines made of words, strings and punctuation. Only
+  comments, preprocessor lines, `$` variables and calls, colors, `<style>` and `{ }` blocks have nodes of their own.
+- A block opens only at a `{` that ends its line, so a `{` closed by a `}` further down in `!define` or `!procedure` text
+  may not pair up.
+- A string does not span lines, and a lone `"` in free text is an error.
+- Lines of `@startdot`, `@startditaa`, `@startlatex` and other embedded languages are `raw_line`.
+
 ## Develop
 
 Install [mise](https://mise.jdx.dev) and a C compiler, then:

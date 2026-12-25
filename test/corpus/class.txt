@@ -12,30 +12,31 @@ ArrayList : size()
 ---
 
 (plantuml
-   (baseuml
-     (command
-       (identifier)
-       (uniqkey)
-       (uniqkey)
-       (uniqkey)
-       (uniqkey)
-       (identifier))
-     (command
-       (identifier)
-       (uniqkey)
-       (method
-         (identifier)))
-     (command
-       (identifier)
-       (uniqkey)
-       (identifier)
-       (block)
-       (identifier))
-     (command
-       (identifier)
-       (uniqkey)
-       (method
-         (identifier)))))
+  (baseuml
+    (command
+      (identifier)
+      (uniqkey)
+      (uniqkey)
+      (uniqkey)
+      (uniqkey)
+      (identifier))
+    (command
+      (identifier)
+      (uniqkey)
+      (method
+        (identifier)))
+    (command
+      (identifier)
+      (uniqkey)
+      (identifier)
+      (uniqkey)
+      (uniqkey)
+      (identifier))
+    (command
+      (identifier)
+      (uniqkey)
+      (method
+        (identifier)))))
 
 =====
 block
@@ -60,9 +61,9 @@ departureTime : Date
   (baseuml
     (command
       (identifier)
+      (identifier)
       (block
         (block_1
-          (identifier)
           (command
             (identifier)
             (identifier))
@@ -72,9 +73,9 @@ departureTime : Date
               (identifier))))))
     (command
       (identifier)
+      (identifier)
       (block
         (block_1
-          (identifier)
           (command
             (identifier)
             (uniqkey)
@@ -108,21 +109,19 @@ saltDiagram {
     (command
       (block
         (block_style
-          (identifier)
+          (tag)
           (command
+            (identifier)
             (block
               (block_1
-                (identifier)
                 (command
                   (identifier)
                   (identifier)))))
-          (identifier))))
+          (tag))))
     (command
       (block
         (block_1
           (command
-            (uniqkey))
-          (command
             (identifier)
             (uniqkey)
             (string))
@@ -131,8 +130,10 @@ saltDiagram {
             (uniqkey)
             (string))
           (command
-            (block
-              (identifier))
             (uniqkey)
-            (block
-              (identifier))))))))
+            (identifier)
+            (uniqkey)
+            (uniqkey)
+            (uniqkey)
+            (identifier)
+            (uniqkey)))))))
